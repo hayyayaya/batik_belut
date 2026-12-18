@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANGITAN AI STUDIO | Batik Custom</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+:root{--green:#344b3b;--cream:#f4f1e8;--dark:#292b27;--line:#e4e0d6;--muted:#85867d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif}
+.top{background:var(--green);color:#fff;text-align:center;padding:9px;font-size:10px;letter-spacing:1px}
+nav{background:#f8f6ef;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:15px}
+.logo{font:27px 'Playfair Display',serif}.logo small{display:block;font:8px 'DM Sans',sans-serif;letter-spacing:1.5px}
+.links{display:flex;gap:25px;font-size:12px}.links a{color:inherit;text-decoration:none}
+.hero{padding:35px 7%;background:#faf8f1}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1px}
+h1{font:43px 'Playfair Display',serif;margin:10px 0}.hero p{font-size:13px;color:#62635b;margin:0}
+main{padding:32px 7% 80px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.step{margin-bottom:26px}.num{font-size:9px;color:var(--muted);letter-spacing:.7px}
+h2{font:25px 'Playfair Display',serif;margin:5px 0 13px}
+.swatches{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.swatch{width:30px;height:30px;border:0;outline:1px solid #ddd;outline-offset:3px;cursor:pointer;margin:3px}
+.swatch.active{outline:2px solid var(--green)}
+.picker{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-left:8px}
+.picker input{width:34px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.card{background:white;padding:20px;position:sticky;top:15px;align-self:start}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head small{font-size:9px;color:var(--muted)}.head h3{font:25px 'Playfair Display',serif;margin:4px 0}
+.preview{background:#f9f7f1;margin:12px 0;display:flex;align-items:center;justify-content:center;min-height:300px}
+.preview img{width:100%;height:auto;max-height:520px;object-fit:contain;display:block}
+.info{font-size:10px;color:#666;display:flex;gap:12px;flex-wrap:wrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button.generate,button.ghost{padding:16px 24px;font:700 11px 'DM Sans',sans-serif;cursor:pointer;border:1px solid var(--green)}
+button.generate{background:var(--green);color:white}
+button.ghost{background:white;color:var(--green)}
+footer{background:var(--dark);color:white;padding:25px 7%;font-size:11px}
+.status{font-size:12px;color:var(--green);margin-top:10px;min-height:18px}
+@media(max-width:760px){nav{padding:15px 5%;flex-wrap:wrap}.links{gap:13px;flex-wrap:wrap}.hero{padding:28px 5%}h1{font-size:34px}main{padding:25px 5% 55px}.layout{grid-template-columns:1fr;gap:25px}.preview{min-height:220px}.card{padding:15px;position:static}.btns button{flex:1}}
+</style>
+</head>
+<body>
+<div class="top">BATIK CIPRAT LANGITAN SIMBATAN, MAGETAN • HANDMADE WITH HERITAGE</div>
+<nav><div class="logo">LANGITAN<small>AI STUDIO</small></div>
+<div class="links"><a href="#">Home</a><a href="#collection">Collection</a><a href="#custom">Customize</a><a href="#about">About Us</a><a href="#contact">Contact</a></div></nav>
+
+<section class="hero"><div class="eyebrow">AI DESIGN STUDIO</div><h1>Rancang Batik Anda.</h1>
+<p>Ubah tiga warna motif Belut pada kain batik Anda. Pratinjau diperbarui melalui Python image processing.</p></section>
+
+<main id="custom"><div class="layout"><div>
+
+<div class="step" id="collection"><div class="num">STEP 1</div><h2>Warna Dasar</h2><div class="swatches" id="dasar"></div></div>
+<div class="step"><div class="num">STEP 2</div><h2>Warna Ciprat</h2><div class="swatches" id="ciprat"></div></div>
+<div class="step"><div class="num">STEP 3</div><h2>Warna Belut</h2><div class="swatches" id="belut"></div></div>
+
+<div class="btns">
+<button class="generate" id="buy">BELI</button>
+<button class="ghost" id="reset">RESET</button></div>
+<div class="status" id="status">Pilih warna untuk mulai.</div>
+</div>
+
+<div class="card"><div class="head"><div><small>LIVE PREVIEW</small><h3>Kain Batik</h3></div><small>PYTHON PREVIEW</small></div>
+<div class="preview"><img id="result" alt="Preview kain batik motif Belut" src="/original"></div>
+<div class="info"><span>Produk: <b>Kain Batik</b></span><span>Motif: <b>Belut</b></span><span>Warna: <b>3 komponen</b></span></div></div>
+</div></main>
+
+<footer id="about"><b>LANGITAN</b> | Batik Ciprat Langitan Simbatan - Magetan, Jawa Timur <span id="contact"></span></footer>
+
+<script>
+const PALETTE=[["Merah","#d62828"],["Biru","#2563b8"],["Ungu","#7e3fa1"],["Hijau","#2f9e44"],["Putih","#f4f1e8"],["Cokelat","#8b5e3c"],["Hijau Tua","#24523b"],["Kuning","#e4c12b"],["Marun","#781f3a"],["Hitam","#14171c"]];
+let colors=null,current=null,blobUrl=null,timer;
+
+function buildSwatches(key){
+  const box=document.getElementById(key);
+  PALETTE.forEach(([name,hex])=>{
+    const b=document.createElement("button");
+    b.className="swatch";b.style.background=hex;b.title=name;b.setAttribute("aria-label",name);
+    b.onclick=()=>choose(key,hex,b);box.appendChild(b);
+  });
+  const p=document.createElement("label");p.className="picker";
+  p.innerHTML='Kustom <input type="color" value="#2563b8">';
+  p.querySelector("input").oninput=e=>choose(key,e.target.value,null);
+  box.appendChild(p);
+}
+function choose(key,hex,btn){
+  document.querySelectorAll("#"+key+" .swatch").forEach(x=>x.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  colors[key]=hex;generate();
+}
+function generate(){
+  clearTimeout(timer);
+  document.getElementById("status").textContent="Memproses perubahan warna…";
+  timer=setTimeout(async()=>{
+    try{
+      const res=await fetch("/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(colors)});
+      if(!res.ok)throw new Error("Gagal memproses gambar");
+      const blob=await res.blob();
+      if(blobUrl)URL.revokeObjectURL(blobUrl);
+      blobUrl=URL.createObjectURL(blob);
+      document.getElementById("result").src=blobUrl;
+      document.getElementById("status").textContent="Preview berhasil diperbarui.";
+    }catch(e){document.getElementById("status").textContent=e.message}
+  },180);
+}
+document.getElementById("reset").onclick=()=>{
+  document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("active"));
+  colors={...current};blobUrl=null;document.getElementById("result").src="/original";
+  document.getElementById("status").textContent="Kembali ke warna asli.";
+};
+document.getElementById("buy").onclick=()=>{
+  const q=new URLSearchParams(colors).toString();
+  location.href="/checkout?"+q;
+};
+(async function init(){
+  ["dasar","ciprat","belut"].forEach(buildSwatches);
+  try{const seg=await (await fetch("/segments")).json();current=seg;colors={...seg};}
+  catch(e){document.getElementById("status").textContent="Gagal memuat model."}
+})();
+</script>
+</body></html>
