@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasil Desain | LANGITAN AI STUDIO</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+<div class="top">BATIK CIPRAT LANGITAN SIMBATAN, MAGETAN • HANDMADE WITH HERITAGE</div>
+<nav><a class="logo" href="/">LANGITAN<small>AI STUDIO</small></a>
+<div class="links"><a href="/">Home</a><a href="/#collection">Collection</a><a href="/#about">About Us</a><a href="/#contact">Contact</a></div></nav>
+
+<section class="hero"><div class="eyebrow">HASIL DESAIN ANDA</div><h1 id="title">Kain Batik</h1></section>
+
+<main><div class="checkout">
+  <div>
+    <div class="frame"><img id="img" alt="Hasil desain batik Anda" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+    <div class="cap">Pratinjau dibuat otomatis dari desain warna pilihan Anda.</div>
+  </div>
+  <div>
+    <div class="small">RINGKASAN PRODUK</div>
+    <h2 id="name">Kain Batik Langitan</h2>
+    <div class="price-big" id="price"></div>
+    <div class="row"><span>Produk</span><span>Kain Batik</span></div>
+    <div class="row"><span>Motif</span><span id="motif"></span></div>
+    <div id="colorRows"></div>
+    <button class="btn primary" id="order">REQUEST ORDER</button>
+    <div class="pair"><a class="btn ghost" id="edit" href="/">EDIT DESIGN</a><button class="btn ghost" id="regen">REGENERATE</button></div>
+  </div>
+</div></main>
+
+<footer>LANGITAN &nbsp;|&nbsp; Batik Ciprat Langitan Simbatan • Magetan, Jawa Timur</footer>
+
+<div class="overlay" id="overlay"><div class="modal">
+  <form id="form" novalidate>
+    <h3>Data Pemesan</h3><p class="sub" id="sub">Desain Anda otomatis ikut terkirim bersama pesanan.</p>
+    <label for="nama">Nama lengkap</label><input type="text" id="nama" autocomplete="name">
+    <label for="wa">Nomor WhatsApp</label><input type="tel" id="wa" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel">
+    <label for="alamat">Alamat pengiriman</label><textarea id="alamat" autocomplete="street-address"></textarea>
+    <label for="jumlah">Jumlah (meter)</label><input type="number" id="jumlah" min="1" max="100" value="1">
+    <div class="tot"><span>Total</span><span id="total"></span></div>
+    <div class="error" id="error"></div>
+    <button class="btn primary" id="submit" type="submit" style="margin-top:10px">KIRIM PESANAN</button>
+    <button class="btn ghost" id="cancel" type="button" style="margin-top:10px">BATAL</button>
+  </form>
+  <div class="done hidden" id="done">
+    <h3>Pesanan diterima!</h3>
+    <div>Nomor pesanan Anda</div><div class="id" id="orderId"></div>
+    <p id="doneTotal"></p>
+    <p style="font-size:13px;color:#62635b">Penjual akan menghubungi Anda lewat WhatsApp untuk konfirmasi dan pembayaran.</p>
+    <a class="btn primary" id="again" href="/" style="margin-top:14px">BUAT DESAIN LAIN</a>
+  </div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const params = new URLSearchParams(location.search);
+const MOTIF = params.get("motif");
+let cfg, colors = {}, price = 0, imgUrl = null;
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const qty = () => Math.min(100, Math.max(1, parseInt($("jumlah").value) || 1));
+const refresh = () => { $("total").textContent = rp(qty() * price); };
+
+async function render() {
+  try {
+    const r = await fetch(`/api/motifs/${MOTIF}/generate`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ colors })
+    });
+    if (r.ok) {
+      if (imgUrl) URL.revokeObjectURL(imgUrl);
+      imgUrl = URL.createObjectURL(await r.blob());
+      $("img").src = imgUrl;
+    }
+  } catch (e) {}
+}
+
+(async function init() {
+  try {
+    const res = await fetch(`/api/motifs/${encodeURIComponent(MOTIF || "")}`);
+    if (!res.ok) throw 0;
+    cfg = await res.json();
+    cfg.components.forEach(c => colors[c.key] = params.get(c.key));
+    if (!Object.values(colors).every(v => v && HEX.test(v))) throw 0;
+  } catch (e) { location.replace("/"); return; }
+
+  price = cfg.harga;
+  document.title = `Hasil Desain Batik ${cfg.nama} | LANGITAN AI STUDIO`;
+  $("title").textContent = `Kain Batik ${cfg.nama}`;
+  $("name").textContent = `Kain Batik ${cfg.nama}`;
+  $("motif").textContent = cfg.nama;
+  $("price").textContent = rp(price) + " / meter";
+  $("colorRows").innerHTML = cfg.components.map(c =>
+    `<div class="row"><span>${c.label}</span><span><i class="dot" style="background:${colors[c.key]}"></i>${colors[c.key].toUpperCase()}</span></div>`
+  ).join("");
+  $("again").href = `/${MOTIF}`;
+  $("edit").href = `/${MOTIF}?` + new URLSearchParams(colors).toString();
+  $("sub").textContent = `Kain Batik ${cfg.nama}. Desain Anda otomatis ikut terkirim bersama pesanan.`;
+  refresh();
+  render();
+})();
+
+$("regen").onclick = async () => { $("regen").textContent = "MEMPROSES…"; await render(); $("regen").textContent = "REGENERATE"; };
+$("order").onclick = () => { $("overlay").classList.add("open"); $("nama").focus(); };
+$("cancel").onclick = () => $("overlay").classList.remove("open");
+$("overlay").onclick = e => { if (e.target.id === "overlay") $("overlay").classList.remove("open"); };
+$("jumlah").oninput = refresh;
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const nama = $("nama").value.trim(), wa = $("wa").value.trim(), alamat = $("alamat").value.trim();
+  if (nama.length < 2) return $("error").textContent = "Nama minimal 2 huruf.";
+  if (!/^[0-9+\s-]{8,20}$/.test(wa)) return $("error").textContent = "Nomor WhatsApp tidak valid.";
+  if (alamat.length < 8) return $("error").textContent = "Alamat terlalu pendek.";
+  $("error").textContent = ""; $("submit").disabled = true; $("submit").textContent = "MEMPROSES…";
+  try {
+    const res = await fetch("/order", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ motif: MOTIF, nama, whatsapp: wa, alamat, jumlah: qty(), catatan: "", colors })
+    });
+    if (!res.ok) throw new Error("Pesanan gagal dikirim. Coba lagi.");
+    const d = await res.json();
+    $("orderId").textContent = d.id; $("doneTotal").textContent = "Total pesanan: " + rp(d.total);
+    $("form").classList.add("hidden"); $("done").classList.remove("hidden");
+  } catch (err) {
+    $("error").textContent = err.message; $("submit").disabled = false; $("submit").textContent = "KIRIM PESANAN";
+  }
+};
+</script>
+</body></html>

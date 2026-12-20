@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+:root{--green:#344b3b;--cream:#f4f1e8;--dark:#292b27;--line:#e4e0d6;--muted:#85867d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif}
+a{color:inherit}
+.hidden{display:none}
+
+/* header & footer */
+.top{background:var(--green);color:#fff;text-align:center;padding:9px;font-size:10px;letter-spacing:1px}
+nav{background:#f8f6ef;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:15px}
+.logo{font:27px 'Playfair Display',serif;text-decoration:none}.logo small{display:block;font:8px 'DM Sans',sans-serif;letter-spacing:1.5px}
+.links{display:flex;gap:25px;font-size:12px}.links a{text-decoration:none}
+.hero{padding:35px 7%;background:#faf8f1}
+.eyebrow{font-size:10px;color:#6d7a62;letter-spacing:1px;font-weight:700}
+.crumb{display:inline-block;font-size:11px;color:var(--muted);text-decoration:none;margin-bottom:14px}
+h1{font:43px 'Playfair Display',serif;margin:10px 0}
+.hero p{font-size:13px;color:#62635b;margin:0}
+main{padding:32px 7% 80px}
+footer{background:var(--dark);color:white;padding:28px 7%;font-size:12px}
+
+/* halaman kustomisasi */
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.step{margin-bottom:26px}.num{font-size:9px;color:var(--muted);letter-spacing:.7px}
+h2{font:25px 'Playfair Display',serif;margin:5px 0 13px}
+.swatches{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.swatch{width:30px;height:30px;border:0;outline:1px solid #ddd;outline-offset:3px;cursor:pointer;margin:3px}
+.swatch.active{outline:2px solid var(--green)}
+.card{background:white;padding:20px;position:sticky;top:15px;align-self:start}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head small{font-size:9px;color:var(--muted)}.head h3{font:25px 'Playfair Display',serif;margin:4px 0}
+.preview{background:#f9f7f1;margin:12px 0;display:flex;align-items:center;justify-content:center;min-height:300px}
+.preview img{width:100%;height:auto;max-height:520px;object-fit:contain;display:block}
+.info{font-size:10px;color:#666;display:flex;gap:12px;flex-wrap:wrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button.generate,button.ghost{padding:16px 28px;font:700 11px 'DM Sans',sans-serif;cursor:pointer;border:1px solid var(--green)}
+button.generate{background:var(--green);color:white}
+button.ghost{background:white;color:var(--green)}
+.status{font-size:12px;color:var(--green);margin-top:10px;min-height:18px}
+
+/* beranda: kartu koleksi */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.item{background:white;display:flex;flex-direction:column;text-decoration:none}
+.item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.item .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font:24px 'Playfair Display',serif;margin:0}
+.item p{font-size:12px;color:#62635b;margin:0;flex:1}
+.item .price{font-size:13px;font-weight:600;margin-top:6px}
+.item .cta{margin-top:10px;background:var(--green);color:white;text-align:center;padding:13px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.section-title{font:32px 'Playfair Display',serif;margin:0 0 6px}
+.section-sub{font-size:13px;color:#62635b;margin:0 0 26px}
+
+/* checkout / hasil desain */
+.checkout{display:grid;grid-template-columns:1.1fr 1fr;gap:55px;align-items:start}
+.frame{background:white;padding:34px}.frame img{width:100%;display:block}
+.cap{font-size:11px;color:#a8705a;margin-top:14px}
+.small{font-size:10px;color:#6d7a62;letter-spacing:1px;font-weight:700}
+.checkout h2{font:34px 'Playfair Display',serif;margin:14px 0 4px}
+.price-big{font-size:18px;margin-bottom:22px}
+.row{display:grid;grid-template-columns:170px 1fr;font-size:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row span:first-child{color:#777}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;outline:1px solid #ccc;margin-right:8px;vertical-align:-1px}
+.btn{width:100%;border:1px solid var(--green);padding:16px;font:700 11px 'DM Sans',sans-serif;letter-spacing:.5px;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.btn.primary{background:var(--green);color:white;margin-top:34px;padding:18px}
+.btn.ghost{background:white;color:var(--dark);border-color:var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+
+/* modal pesanan */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.overlay.open{display:flex}
+.modal{background:white;width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:26px}
+.modal h3{font:26px 'Playfair Display',serif;margin:0 0 4px}
+.modal p.sub{font-size:12px;color:#777;margin:0 0 6px}
+label{display:block;font-size:11px;font-weight:600;margin:13px 0 6px}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;border:1px solid var(--line);padding:12px;font:13px 'DM Sans',sans-serif;background:#fdfcf8}
+input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:-1px}
+textarea{min-height:70px;resize:vertical}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin:16px 0 4px;font-size:15px}
+.error{color:#b3261e;font-size:12px;min-height:16px;margin-top:8px}
+.done{text-align:center;padding:10px 0}
+.done .id{display:inline-block;background:var(--cream);padding:10px 18px;font-weight:700;letter-spacing:1px;margin:10px 0}
+
+@media(max-width:820px){
+  nav{padding:15px 5%;flex-wrap:wrap}.links{gap:13px;flex-wrap:wrap}
+  .hero{padding:26px 5%}h1{font-size:32px}main{padding:24px 5% 55px}
+  .layout,.checkout{grid-template-columns:1fr;gap:28px}
+  .card{padding:15px;position:static}.preview{min-height:220px}.btns button{flex:1}
+  .frame{padding:14px}.row{grid-template-columns:130px 1fr}
+}
+
+
+/* warna dari foto + rekomendasi */
+.recs-box{margin-bottom:30px}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rec{background:white;border:1px solid var(--line);padding:11px 12px;text-align:left;cursor:pointer;font:600 11px 'DM Sans',sans-serif;color:var(--dark)}
+.rec:hover{border-color:var(--green)}
+.rec.active{border-color:var(--green);outline:2px solid var(--green)}
+.rec .strip{display:flex;gap:3px;margin-top:9px}
+.rec .strip i{flex:1;height:20px;border-radius:3px;outline:1px solid rgba(0,0,0,.12)}

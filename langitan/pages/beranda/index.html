@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANGITAN AI STUDIO | Batik Custom</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+<div class="top">BATIK CIPRAT LANGITAN SIMBATAN, MAGETAN • HANDMADE WITH HERITAGE</div>
+<nav><a class="logo" href="/">LANGITAN<small>AI STUDIO</small></a>
+<div class="links"><a href="/">Home</a><a href="#collection">Collection</a><a href="#about">About Us</a><a href="#contact">Contact</a></div></nav>
+
+<section class="hero"><div class="eyebrow">AI DESIGN STUDIO</div><h1>Rancang Batik Anda.</h1>
+<p>Pilih motif, ubah warnanya, lalu pesan langsung. Pratinjau dibuat otomatis dengan Python dan K-Means.</p></section>
+
+<main id="collection">
+<h2 class="section-title">Koleksi Motif</h2>
+<p class="section-sub">Pilih satu motif untuk mulai mengatur warna.</p>
+<div class="grid" id="grid"><p>Memuat motif…</p></div>
+</main>
+
+<footer id="about"><b>LANGITAN</b> | Batik Ciprat Langitan Simbatan - Magetan, Jawa Timur <span id="contact"></span></footer>
+
+<script>
+(async function () {
+  const grid = document.getElementById("grid");
+  try {
+    const list = await (await fetch("/api/motifs")).json();
+    grid.innerHTML = list.map(m => `
+      <a class="item" href="/${m.key}">
+        <img src="/api/motifs/${m.key}/image" alt="Batik ${m.nama}">
+        <div class="body">
+          <h3>${m.nama}</h3>
+          <p>${m.deskripsi}</p>
+          <div class="price">Rp${m.harga.toLocaleString("id-ID")} / meter</div>
+          <div class="cta">KUSTOMISASI</div>
+        </div>
+      </a>`).join("");
+  } catch (e) {
+    grid.innerHTML = "<p>Gagal memuat motif.</p>";
+  }
+})();
+</script>
+</body></html>
